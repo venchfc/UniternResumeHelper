@@ -1,0 +1,43 @@
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 8px 12px;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #444;
+  color: white;
+}
+
+.tab-content input,
+.tab-content textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.actions button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
