@@ -1,157 +1,91 @@
 import React, { useState } from "react";
-import "./resume-helper.css";
-
-const TABS = ["Personal", "Experience", "Education", "Skills", "Projects"];
+import "./ResumeHelper.css";
 
 export default function ResumeHelper() {
-  const [active, setActive] = useState("Personal");
+  const [activeTab, setActiveTab] = useState("personal");
 
-  // Form state (UI only for now)
-  const [fullName, setFullName] = useState("");
-  const [position, setPosition] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [jobDesc, setJobDesc] = useState("");
-  const [experiences, setExperiences] = useState([]);
-
-  const addExperience = () => {
-    if (!startDate || !endDate || !jobDesc) return;
-    setExperiences(prev => [...prev, { startDate, endDate, jobDesc }]);
-    setStartDate("");
-    setEndDate("");
-    setJobDesc("");
-  };
-
-  const generatePdfUiOnly = () => {
-    alert("Generate PDF (UI only for now). We'll wire this later.");
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "personal":
+        return (
+          <div className="tab-content">
+            <label>Full Name</label>
+            <input type="text" />
+            <label>Email</label>
+            <input type="email" />
+            <label>Phone Number</label>
+            <input type="text" />
+            <label>Location</label>
+            <input type="text" />
+            <label>Summary</label>
+            <textarea />
+            <button className="next-btn" onClick={() => setActiveTab("experience")}>Next</button>
+          </div>
+        );
+      case "education":
+        return (
+          <div className="tab-content">
+            <label>School / University</label>
+            <input type="text" />
+            <label>Program</label>
+            <input type="text" />
+            <label>Start Date</label>
+            <input type="date" />
+            <label>End Date</label>
+            <input type="date" />
+            <button>Add Education</button>
+          </div>
+        );
+      case "experience":
+        return (
+          <div className="tab-content">
+            <label>Job Title</label>
+            <input type="text" />
+            <label>Company</label>
+            <input type="text" />
+            <label>Start Date</label>
+            <input type="date" />
+            <label>End Date</label>
+            <input type="date" />
+            <textarea placeholder="Description"></textarea>
+            <button>Add Experience</button>
+          </div>
+        );
+      case "skills":
+        return (
+          <div className="tab-content">
+            <label>Skill</label>
+            <input type="text" />
+            <button>Add Skill</button>
+          </div>
+        );
+      case "projects":
+        return (
+          <div className="tab-content">
+            <label>Project Name</label>
+            <input type="text" />
+            <label>Project Description</label>
+            <textarea />
+            <button>Add Project</button>
+          </div>
+        );
+      default:
+        return null;
+    }
   };
 
   return (
-    <div className="rh-page">
-      {/* Header */}
-      <div className="rh-header">
-        <div className="rh-title">Resume Helper</div>
+    <div className="resume-container">
+      <h1 className="header">Resume Helper</h1>
+      <div className="tabs">
+        <button className={activeTab === "personal" ? "active" : ""} onClick={() => setActiveTab("personal")}>Personal</button>
+        <button className={activeTab === "education" ? "active" : ""} onClick={() => setActiveTab("education")}>Education</button>
+        <button className={activeTab === "experience" ? "active" : ""} onClick={() => setActiveTab("experience")}>Experience</button>
+        <button className={activeTab === "skills" ? "active" : ""} onClick={() => setActiveTab("skills")}>Skills</button>
+        <button className={activeTab === "projects" ? "active" : ""} onClick={() => setActiveTab("projects")}>Projects</button>
       </div>
-
-      {/* Tabs */}
-      <div className="rh-tabs">
-        {TABS.map(tab => (
-          <button
-            key={tab}
-            className={`rh-tab ${active === tab ? "active" : ""}`}
-            onClick={() => setActive(tab)}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      {/* Content area */}
-      <div className="rh-body">
-        {/* Left: form */}
-        <div className="rh-left">
-          {active === "Personal" && (
-            <div className="rh-card">
-              <div className="rh-section-title">Personal</div>
-
-              <label className="rh-label">Full Name</label>
-              <input
-                className="rh-input"
-                placeholder="Juan Dela Cruz"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-              />
-
-              <label className="rh-label">Position</label>
-              <input
-                className="rh-input"
-                placeholder="Software Engineer"
-                value={position}
-                onChange={(e) => setPosition(e.target.value)}
-              />
-
-              <div className="rh-row">
-                <div className="rh-col">
-                  <label className="rh-label">Start Date</label>
-                  <input
-                    type="date"
-                    className="rh-input"
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                  />
-                </div>
-                <div className="rh-col">
-                  <label className="rh-label">End Date</label>
-                  <input
-                    type="date"
-                    className="rh-input"
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <label className="rh-label">Job Description</label>
-              <textarea
-                className="rh-textarea"
-                placeholder="Job Description..."
-                rows={4}
-                value={jobDesc}
-                onChange={(e) => setJobDesc(e.target.value)}
-              />
-
-              <button className="rh-btn rh-btn-danger" onClick={addExperience}>
-                + Add Experience
-              </button>
-            </div>
-          )}
-
-          {active !== "Personal" && (
-            <div className="rh-card rh-placeholder">
-              <div className="rh-section-title">{active}</div>
-              <div className="rh-muted">This section’s UI will be added next.</div>
-            </div>
-          )}
-        </div>
-
-        {/* Right: preview */}
-        <div className="rh-right">
-          <div className="rh-preview">
-            <div className="rh-preview-header">
-              <div className="rh-preview-name">
-                {fullName || "Your Name"}
-              </div>
-              <div className="rh-preview-position">
-                {position || "Position"}
-              </div>
-            </div>
-
-            <div className="rh-preview-section">
-              <div className="rh-preview-section-title">Experience</div>
-              {experiences.length === 0 ? (
-                <div className="rh-muted">No experiences added yet.</div>
-              ) : (
-                <ul className="rh-exp-list">
-                  {experiences.map((exp, idx) => (
-                    <li key={idx} className="rh-exp-item">
-                      <div className="rh-exp-dates">
-                        {exp.startDate} — {exp.endDate}
-                      </div>
-                      <div className="rh-exp-desc">{exp.jobDesc}</div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-
-          <div className="rh-actions">
-            <button className="rh-btn rh-btn-danger" onClick={generatePdfUiOnly}>
-              📄 Generate PDF
-            </button>
-          </div>
-        </div>
-      </div>
+      {renderTabContent()}
+      <button className="pdf-btn">Generate PDF</button>
     </div>
   );
 }
